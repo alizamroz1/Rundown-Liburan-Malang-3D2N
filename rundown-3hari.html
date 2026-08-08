@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Rundown Acara — 15-17 Agustus 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --ink:#12181B;
+    --paper:#F4F0E6;
+    --accent:#C4571E;
+    --accent2:#2E6E5E;
+    --muted:#6B6459;
+    --done:#2E6E5E;
+  }
+
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    font-family:'JetBrains Mono', monospace;
+    color:var(--ink);
+    padding:24px 12px 60px;
+  }
+
+  .sheet{
+    max-width:880px;
+    margin:0 auto;
+    border:3px solid var(--ink);
+    background:#fff;
+  }
+
+  .header{
+    padding:24px 24px 18px;
+    border-bottom:3px solid var(--ink);
+  }
+  .header .eyebrow{
+    font-size:10px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    margin-bottom:6px;
+  }
+  .header h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:26px;
+    font-weight:700;
+    margin:0 0 4px;
+    line-height:1.15;
+    letter-spacing:-0.01em;
+  }
+  .header .loc{
+    font-size:12px;
+    color:var(--muted);
+  }
+
+  /* progress bar */
+  .progress-wrap{
+    padding:14px 24px 0;
+  }
+  .progress-label{
+    display:flex;
+    justify-content:space-between;
+    font-size:10.5px;
+    color:var(--muted);
+    margin-bottom:6px;
+    letter-spacing:.04em;
+  }
+  .progress-bar{
+    height:8px;
+    background:#EAE4D6;
+    border:1px solid var(--ink);
+    border-radius:5px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    background:var(--done);
+    width:0%;
+    transition:width .35s ease;
+  }
+
+  /* day tabs */
+  .tabs{
+    display:flex;
+    gap:0;
+    padding:16px 24px 0;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .tab{
+    flex:1;
+    text-align:center;
+    padding:12px 8px;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:13px;
+    background:#fff;
+    border:2px solid var(--ink);
+    border-bottom:none;
+    color:var(--muted);
+    cursor:pointer;
+    user-select:none;
+    -webkit-user-select:none;
+    position:relative;
+    min-width:100px;
+  }
+  .tab + .tab{border-left:none;}
+  .tab .d{display:block; font-size:9.5px; font-weight:400; margin-top:2px; letter-spacing:.06em;}
+  .tab.active{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .tab.active .d{color:#C9C2B2;}
+
+  .day-panel{display:none; border-top:2px solid var(--ink);}
+  .day-panel.active{display:block;}
+
+  table{width:100%; border-collapse:collapse;}
+
+  thead th{
+    text-align:left;
+    font-family:'Space Grotesk', sans-serif;
+    font-size:10px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    padding:10px 14px;
+    background:#EFE9DA;
+    color:var(--ink);
+    font-weight:600;
+    border-bottom:1px solid var(--ink);
+  }
+  thead th:first-child{width:40px;}
+  thead th:nth-child(2){width:88px;}
+
+  tbody td{
+    padding:14px;
+    border-bottom:1px solid #DDD6C7;
+    vertical-align:top;
+    font-size:13.5px;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr.done{background:#F3F7F5;}
+  tbody tr.done .activity, tbody tr.done .desc{opacity:.55; text-decoration:line-through; text-decoration-color:var(--done);}
+  tbody tr.done .time{opacity:.55;}
+
+  /* checkbox — big touch target for iOS */
+  .check-cell{text-align:center;}
+  .checkbox{
+    -webkit-appearance:none;
+    appearance:none;
+    width:26px;
+    height:26px;
+    border:2px solid var(--ink);
+    border-radius:6px;
+    background:#fff;
+    display:inline-block;
+    position:relative;
+    cursor:pointer;
+    flex-shrink:0;
+  }
+  .checkbox:checked{
+    background:var(--done);
+    border-color:var(--done);
+  }
+  .checkbox:checked::after{
+    content:'';
+    position:absolute;
+    left:8px; top:3px;
+    width:6px; height:12px;
+    border:solid white;
+    border-width:0 3px 3px 0;
+    transform:rotate(40deg);
+  }
+
+  .time{font-weight:600; color:var(--accent); font-size:13px; white-space:nowrap;}
+  .time .dur{display:block; font-size:9.5px; color:var(--muted); font-weight:400; margin-top:2px;}
+
+  .activity{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:14px; color:var(--ink);}
+  .activity .tag{
+    display:inline-block; margin-top:5px;
+    font-family:'JetBrains Mono', monospace; font-size:9px;
+    letter-spacing:.06em; text-transform:uppercase;
+    padding:2px 7px; border:1px solid var(--accent2); color:var(--accent2); border-radius:2px;
+  }
+
+  .desc{color:#3A342C; font-size:12.5px; line-height:1.5;}
+
+  .footer{
+    padding:16px 24px 24px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    font-size:10px; color:var(--muted); letter-spacing:.03em;
+  }
+  .reset-btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    background:none;
+    border:1px solid var(--muted);
+    color:var(--muted);
+    padding:6px 12px;
+    border-radius:4px;
+    cursor:pointer;
+  }
+  .reset-btn:active{background:#EAE4D6;}
+
+  @media (max-width:600px){
+    tbody td{padding:12px 10px; font-size:13px;}
+    .activity{font-size:13.5px;}
+    .tab{font-size:12px; padding:10px 6px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <div class="header">
+    <div class="eyebrow">Rundown Liburan — 3 Hari</div>
+    <h1>Liburan Malang 3D2M</h1>
+    <div class="loc">15–17 Agustus 2026 · Malang</div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span id="progressText">0 / 0 kegiatan selesai</span>
+      <span id="progressPct">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <div class="tab active" data-day="1">Hari 1<span class="d">15 Agu</span></div>
+    <div class="tab" data-day="2">Hari 2<span class="d">16 Agu</span></div>
+    <div class="tab" data-day="3">Hari 3<span class="d">17 Agu</span></div>
+  </div>
+
+  <!-- HARI 1 -->
+  <div class="day-panel active" data-day="1">
+    <table>
+      <thead><tr><th></th><th>Waktu</th><th>Kegiatan</th><th>Keterangan</th></tr></thead>
+      <tbody>
+        <tr data-id="d1-1">
+          <td class="check-cell"><input type="checkbox" class="checkbox"></td>
+          <td class="time">17.10<span class="dur">30-40 mnt</span></td>
+          <td class="activity">Menuju Stasiun Wonokromo<span class="tag">Persiapan</span></td>
+          <td class="desc">Perjalanan Menuju Stasiun dan semoga ga macet.😁</td>
+        </tr>
+        <tr data-id="d1-2">
+          <td class="check-cell"><input type="checkbox" class="checkbox"></td>
+          <td class="time">21.21<span class="dur">30 mnt</span></td>
+          <td class="activity">Sampai di stasiun Malang Kota<span class="tag">Perjalanan</span></td>
+          <td class="desc">Bertemu dengan penyewaan Motor didepan stasiun dan berkeliling mencari makan.</td>
+        </tr>
+        <tr data-id="d1-3">
+          <td class="check-cell"><input type="checkbox" class="checkbox"></td>
+          <td class="time">21.51<span class="dur">10 mnt</span></td>
+          <td class="activity">Menuju Bobopod Untuk CheckIn<span class="tag">Rest</span></td>
+          <td class="desc">Istirahat di Bobopod</td>
+        </tr>
+        <tr data-id="d1-4">
+          <td class="check-cell"><input type="checkbox" class="checkbox"></td>
+          <td class="time">22.00<span class="dur">15 mnt</span></td>
+          <td class="activity">Bersih-Bersih<br><span class="tag">Rest</span></td>
+          <td class="desc">Wajib mandi sebelum tidur. Setelah mandi bisa😘😘😘</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- HARI 2 -->
+  <div class="day-panel" data-day="2">
+    <table>
+      <thead><tr><th></th><th>Waktu</th><th>Kegiatan</th><th>Keterangan</th></tr></thead>
+      <tbody>
+        <tr data-id="d2-1">
+          <td class="check-cell"><input type="checkbox" class="checkbox"></td>
+          <td class="time">06.00<span class="dur">60 mnt</span></td>
+          <td class="activity">Joging Sekitar Alun-Alun Malang<span class="tag">Olahraga</span></td>
+          <td class="desc">Peserta melakukan absensi ulang untuk hari kedua.</td>
+        </tr>
+        <tr data-id="d2-2">
+          <td class="check-cell"><input type="checkbox" class="checkbox"></td>
+          <td class="time">07.15<span class="dur">15 mnt</span></td>
+          <td class="activity">Bersih-bersih Setelah Olahraga<span class="tag">Persiapan</span></td>
+          <td class="desc">Mandi dan ganti baju persiapan ke pasar klojen.😁</td>
+        </tr>
+        <tr data-id="d2-3">
+          <td class="check-cell"><input type="checkbox" class="checkbox"></td>
+          <td class="time">07.30<span class="dur">10 mnt</span></td>
+          <td class="activity">Menuju Pasar Klojen<br><span class="tag">Perjalanan</span></td>
+          <td class="desc">OTW Mukbang jajan😋😋😋</td>
+        </tr>
+        <tr data-id="d2-4">
+          <td class="check-cell"><input type="checkbox" class="checkbox"></td>
+          <td class="time">08.00<span class="dur">60 mnt</span></td>
+          <td class="activity">Ambil Pesanan Jajan<br><span class="tag">Jajan</span></td>
+          <td class="desc">Saatnya Mukbang😋😋😋</td>
+        </tr>
+        <tr data-id="d2-5">
+          <td class="check-cell"><input type="checkbox" class="checkbox"></td>
+          <td class="time">09.00<span class="dur">20 mnt</span></td>
+          <td class="activity">Menuju Salon<br><span class="tag">Perjalanan</span></td>
+          <td class="desc">Menunggu Creambath sambil makan jajan😋😋😋</td>
+        </tr>
+	<tr data-id="d2-6">
+          <td class="check-cell"><input type="checkbox" class="checkbox"></td>
+          <td class="time">10.00<span class="dur">30 mnt</span></td>
+          <td class="activity">Menuju Sego Sambel Cak uut<br><span class="tag">Perjalanan</span></td>
+          <td class="desc">Makan Dulu sebelum perjalanan jauh</td>
+        </tr>
+	<tr data-id="d2-7">
+          <td class="check-cell"><input type="checkbox" class="checkbox"></td>
+          <td class="time">11.00<span class="dur">2 jam 15 mnt</span></td>
+          <td class="activity">Menuju Pantai ngudel<br><span class="tag">Perjalanan</span></td>
+          <td class="desc">Waktunya Perjalanan jauh😘</td>
+        </tr>
+	<tr data-id="d2-8">
+          <td class="check-cell"><input type="checkbox" class="checkbox"></td>
+          <td class="time">17.00<span class="dur">2 Jam 15 mnt</span></td>
+          <td class="activity">Perjalanan Pulang Ke Malang Kota<br><span class="tag">Perjalanan</span></td>
+          <td class="desc">Semoga Perjalanan lancar karna gelap banget jalan nya😊</td>
+        </tr>
+	<tr data-id="d2-9">
+          <td class="check-cell"><input type="checkbox" class="checkbox"></td>
+          <td class="time">19.30<span class="dur">30 mnt</span></td>
+          <td class="activity">Mencari makan<br><span class="tag">Jajan</span></td>
+          <td class="desc">Laper Habis dari pantai waktunya mukbang lagi😋😋😋</td>
+        </tr>
+	<tr data-id="d2-10">
+          <td class="check-cell"><input type="checkbox" class="checkbox"></td>
+          <td class="time">20.00<span class="dur">30 mnt</span></td>
+          <td class="activity">Jalan-jalan dikit di malang kota<br><span class="tag">Jajan</span></td>
+          <td class="desc">Laper Habis dari pantai waktunya mukbang lagi😋😋😋</td>
+        </tr>
+	<tr data-id="d2-11">
+          <td class="check-cell"><input type="checkbox" class="checkbox"></td>
+          <td class="time">21.00<span class="dur">10 mnt</span></td>
+          <td class="activity">Kembali ke Bobopod<br><span class="tag">rest</span></td>
+          <td class="desc">mandi terus istirahat</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- HARI 3 -->
+  <div class="day-panel" data-day="3">
+    <table>
+      <thead><tr><th></th><th>Waktu</th><th>Kegiatan</th><th>Keterangan</th></tr></thead>
+      <tbody>
+        <tr data-id="d3-1">
+          <td class="check-cell"><input type="checkbox" class="checkbox"></td>
+          <td class="time">08.00<span class="dur">15 mnt</span></td>
+          <td class="activity">bermalas malasan di bobopod<br><span class="tag">Persiapan</span></td>
+          <td class="desc">menunggu waktu untuk perjalanan ke stasiun</td>
+        </tr>
+        <tr data-id="d3-2">
+          <td class="check-cell"><input type="checkbox" class="checkbox"></td>
+          <td class="time">10.30<span class="dur">15 mnt</span></td>
+          <td class="activity">Perjalanan Ke stasiun Malang Kota<br><span class="tag">Perjalanan</span></td>
+          <td class="desc">Liburan selesai😢😢</td>
+        </tr>
+        <tr data-id="d3-3">
+          <td class="check-cell"><input type="checkbox" class="checkbox"></td>
+          <td class="time">14.00<span class="dur">15 mnt</span></td>
+          <td class="activity">Sampek Disurabaya<br><span class="tag">Istirahat</span></td>
+          <td class="desc">Otw ke menganti</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer">
+    <span>Disusun oleh: <strong>Bubub❤️</strong></span>
+    <button class="reset-btn" id="resetBtn">Reset semua checklist</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var STORAGE_KEY = 'rundown_checklist_15_17agu2026';
+  var checkboxes = document.querySelectorAll('.checkbox');
+  var tabs = document.querySelectorAll('.tab');
+  var panels = document.querySelectorAll('.day-panel');
+
+  function loadState(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    }catch(e){ return {}; }
+  }
+  function saveState(state){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  function applyState(){
+    var state = loadState();
+    checkboxes.forEach(function(cb){
+      var row = cb.closest('tr');
+      var id = row.getAttribute('data-id');
+      var checked = !!state[id];
+      cb.checked = checked;
+      row.classList.toggle('done', checked);
+    });
+    updateProgress();
+  }
+
+  function updateProgress(){
+    var total = checkboxes.length;
+    var done = 0;
+    checkboxes.forEach(function(cb){ if(cb.checked) done++; });
+    var pct = total ? Math.round((done/total)*100) : 0;
+    document.getElementById('progressText').textContent = done + ' / ' + total + ' kegiatan selesai';
+    document.getElementById('progressPct').textContent = pct + '%';
+    document.getElementById('progressFill').style.width = pct + '%';
+  }
+
+  checkboxes.forEach(function(cb){
+    cb.addEventListener('change', function(){
+      var row = cb.closest('tr');
+      var id = row.getAttribute('data-id');
+      row.classList.toggle('done', cb.checked);
+      var state = loadState();
+      state[id] = cb.checked;
+      saveState(state);
+      updateProgress();
+    });
+  });
+
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var day = tab.getAttribute('data-day');
+      tabs.forEach(function(t){ t.classList.toggle('active', t === tab); });
+      panels.forEach(function(p){ p.classList.toggle('active', p.getAttribute('data-day') === day); });
+    });
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    if(confirm('Reset semua checklist? Tindakan ini tidak bisa dibatalkan.')){
+      localStorage.removeItem(STORAGE_KEY);
+      applyState();
+    }
+  });
+
+  applyState();
+})();
+</script>
+
+</body>
+</html>
