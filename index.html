@@ -4,325 +4,940 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-  <title>Rundown Acara — 15-17 Agustus 2026</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+  <title>Rundown Liburan Malang 3D2M — Ali & Intan 🌸✨</title>
 
+  <!-- Google Fonts: Fredoka & Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
     :root {
-      --ink: #12181B;
-      --paper: #F4F0E6;
-      --accent: #C4571E;
-      --accent2: #2E6E5E;
-      --muted: #6B6459;
-      --done: #2E6E5E;
+      --primary-pink: #ff5e8e;
+      --primary-dark: #e03a6d;
+      --primary-soft: #ffe4ec;
+      --primary-light: #fff0f5;
+      --accent-strawberry: #ff3366;
+      --accent-peach: #ff9a76;
+      --accent-mint: #84dcc6;
+      --accent-lavender: #d4a5ff;
+      --accent-cream: #fff9ea;
+
+      --text-main: #4a2838;
+      --text-muted: #8e6577;
+      --text-soft: #bfa1af;
+
+      --card-bg: #ffffff;
+      --card-border: #ffccd9;
+      --shadow-cute: 0 4px 16px rgba(255, 94, 142, 0.1);
+      --shadow-hover: 0 8px 24px rgba(255, 94, 142, 0.18);
+
+      --radius-large: 22px;
+      --radius-medium: 16px;
+      --radius-small: 10px;
+      --radius-pill: 999px;
     }
 
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      -webkit-text-size-adjust: 100%;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      margin: 0;
-      background: var(--paper);
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--ink);
-      padding: 24px 12px 60px;
+      background-color: #fff4f7;
+      background-image: radial-gradient(#ffccd9 0.75px, transparent 0.75px);
+      background-size: 24px 24px;
+      min-height: 100vh;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text-main);
+      padding: 16px 12px 90px;
+      overflow-x: hidden;
     }
 
-    .sheet {
-      max-width: 880px;
+    .main-container {
+      max-width: 840px;
       margin: 0 auto;
-      border: 3px solid var(--ink);
-      background: #fff;
+      position: relative;
     }
 
-    .header {
-      padding: 24px 24px 18px;
-      border-bottom: 3px solid var(--ink);
+    /* Floating Canvas for Particles (Only draws when active) */
+    #fxCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
     }
 
-    .header .eyebrow {
-      font-size: 10px;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .header h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 26px;
-      font-weight: 700;
-      margin: 0 0 4px;
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-    }
-
-    .header .loc {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* progress bar */
-    .progress-wrap {
-      padding: 14px 24px 0;
-    }
-
-    .progress-label {
+    /* TOP UTILITY BAR */
+    .top-bar {
       display: flex;
       justify-content: space-between;
-      font-size: 10.5px;
-      color: var(--muted);
-      margin-bottom: 6px;
-      letter-spacing: .04em;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 0 4px;
     }
 
-    .progress-bar {
-      height: 8px;
-      background: #EAE4D6;
-      border: 1px solid var(--ink);
-      border-radius: 5px;
+    .chip-btn {
+      background: #ffffff;
+      border: 1.5px solid var(--card-border);
+      color: var(--text-muted);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(255, 94, 142, 0.08);
+      transition: transform 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--primary-pink);
+      color: var(--primary-pink);
+    }
+
+    .chip-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* HERO / HEADER CARD */
+    .hero-card {
+      background: var(--card-bg);
+      border: 2.5px solid var(--card-border);
+      border-radius: var(--radius-large);
+      padding: 22px 20px 18px;
+      box-shadow: var(--shadow-cute);
+      text-align: center;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffe4ec;
+      color: var(--primary-dark);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+      border: 1.5px solid #ffb8cd;
+    }
+
+    .hero-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .hero-subtitle {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fff8fa;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid #ffd1de;
+      font-size: 12px;
+    }
+
+    /* COUNTDOWN TIMER */
+    .countdown-box {
+      background: #fff8fa;
+      border: 1.5px solid #ffd1de;
+      border-radius: var(--radius-medium);
+      padding: 12px 14px;
+    }
+
+    .countdown-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--primary-pink);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .timer-grid {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .timer-unit {
+      background: #ffffff;
+      border: 1.5px solid var(--card-border);
+      border-radius: 10px;
+      padding: 5px 8px;
+      min-width: 48px;
+      box-shadow: 0 2px 6px rgba(255, 94, 142, 0.06);
+    }
+
+    .timer-num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: block;
+      line-height: 1.1;
+    }
+
+    .timer-lbl {
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--text-soft);
+      text-transform: uppercase;
+    }
+
+    /* PROGRESS BAR */
+    .progress-section {
+      background: var(--card-bg);
+      border: 2.5px solid var(--card-border);
+      border-radius: var(--radius-large);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-cute);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .progress-title-text {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .progress-percent-badge {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--card-border);
+    }
+
+    .progress-track-wrapper {
+      position: relative;
+      padding-top: 22px;
+    }
+
+    .mascot-runner {
+      position: absolute;
+      top: -2px;
+      transform: translateX(-50%);
+      font-size: 20px;
+      transition: left 0.3s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .progress-bar-bg {
+      height: 12px;
+      background: #ffe6ee;
+      border: 1.5px solid var(--card-border);
+      border-radius: var(--radius-pill);
       overflow: hidden;
     }
 
-    .progress-fill {
+    .progress-bar-fill {
       height: 100%;
-      background: var(--done);
       width: 0%;
-      transition: width .35s ease;
+      background: linear-gradient(90deg, #ff85a2, #ff3366);
+      border-radius: var(--radius-pill);
+      transition: width 0.3s ease;
     }
 
-    /* day tabs */
-    .tabs {
+    /* NAVIGATION TABS */
+    .tabs-nav {
       display: flex;
-      gap: 0;
-      padding: 16px 24px 0;
+      gap: 6px;
+      margin-bottom: 16px;
       overflow-x: auto;
+      padding: 2px 2px 6px;
       -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
     }
 
-    .tab {
-      flex: 1;
-      text-align: center;
-      padding: 12px 8px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 600;
-      font-size: 13px;
-      background: #fff;
-      border: 2px solid var(--ink);
-      border-bottom: none;
-      color: var(--muted);
-      cursor: pointer;
-      user-select: none;
-      -webkit-user-select: none;
-      position: relative;
-      min-width: 100px;
-    }
-
-    .tab+.tab {
-      border-left: none;
-    }
-
-    .tab .d {
-      display: block;
-      font-size: 9.5px;
-      font-weight: 400;
-      margin-top: 2px;
-      letter-spacing: .06em;
-    }
-
-    .tab.active {
-      background: var(--ink);
-      color: var(--paper);
-    }
-
-    .tab.active .d {
-      color: #C9C2B2;
-    }
-
-    .day-panel {
+    .tabs-nav::-webkit-scrollbar {
       display: none;
-      border-top: 2px solid var(--ink);
     }
 
-    .day-panel.active {
+    .nav-tab-btn {
+      flex: 1;
+      min-width: 96px;
+      background: #ffffff;
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius-medium);
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      box-shadow: 0 2px 8px rgba(255, 94, 142, 0.06);
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-tab-btn .tab-sub {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .nav-tab-btn:hover {
+      border-color: var(--primary-pink);
+      color: var(--primary-pink);
+    }
+
+    .nav-tab-btn.active {
+      background: #ff4071;
+      border-color: #ff4071;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(255, 64, 113, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .nav-tab-btn.active .tab-sub {
+      color: #ffe0e8;
+    }
+
+    /* TAB CONTENT PANELS */
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
       display: block;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
+    /* ACTIVITY CARDS */
+    .activities-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    thead th {
-      text-align: left;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 10px;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      padding: 10px 14px;
-      background: #EFE9DA;
-      color: var(--ink);
+    .activity-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius-large);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-cute);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .activity-card:hover {
+      transform: translateY(-2px);
+      border-color: #ff9ebb;
+      box-shadow: var(--shadow-hover);
+    }
+
+    .activity-card.done {
+      background: #fff6f8;
+      border-color: #fce0e8;
+    }
+
+    .activity-card.done .act-title {
+      text-decoration: line-through;
+      text-decoration-color: var(--primary-pink);
+      color: var(--text-soft);
+    }
+
+    .activity-card.done .act-desc {
+      color: var(--text-soft);
+    }
+
+    .activity-card.done .done-badge {
+      display: inline-flex;
+    }
+
+    /* CHECKBOX */
+    .checkbox-container {
+      position: relative;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .custom-check-input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .custom-check-box {
+      width: 30px;
+      height: 30px;
+      background: #ffffff;
+      border: 2px solid var(--card-border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+      font-size: 15px;
+    }
+
+    .custom-check-box:hover {
+      transform: scale(1.08);
+      border-color: var(--primary-pink);
+    }
+
+    .custom-check-input:checked + .custom-check-box {
+      background: #ff4071;
+      border-color: #ff4071;
+      color: #ffffff;
+    }
+
+    .custom-check-input:checked + .custom-check-box::after {
+      content: "💖";
+      font-size: 14px;
+    }
+
+    /* ACTIVITY CONTENT */
+    .act-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .act-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .time-chip {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 12.5px;
       font-weight: 600;
-      border-bottom: 1px solid var(--ink);
+      color: var(--primary-dark);
+      background: #ffeaf0;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid #ffd1df;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    thead th:first-child {
-      width: 40px;
+    .duration-chip {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #fff8fa;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      border: 1px solid #ffe3eb;
     }
 
-    thead th:nth-child(2) {
-      width: 88px;
+    .category-tag {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      text-transform: uppercase;
     }
 
-    tbody td {
-      padding: 14px;
-      border-bottom: 1px solid #DDD6C7;
-      vertical-align: top;
+    .tag-perjalanan { background: #ffe6ef; color: #d62261; border: 1px solid #ffbfd6; }
+    .tag-persiapan { background: #fff1e6; color: #c4571e; border: 1px solid #ffd6b8; }
+    .tag-makan, .tag-jajan { background: #fff8e1; color: #e67e00; border: 1px solid #ffe599; }
+    .tag-rest, .tag-istirahat { background: #ede7f6; color: #5e35b1; border: 1px solid #d1c4e9; }
+    .tag-perawatan { background: #fce4ec; color: #ad1457; border: 1px solid #f8bbd0; }
+    .tag-olahraga { background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
+
+    .act-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .act-desc {
+      font-size: 13px;
+      color: #634553;
+      line-height: 1.4;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .act-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .maps-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: #e03a6d;
+      background: #ffffff;
+      border: 1.5px solid #ffccd8;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+
+    .maps-link-btn:hover {
+      background: #ffe4ec;
+      border-color: #ff5e8e;
+    }
+
+    .done-badge {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #ff3366;
+      background: #ffe3eb;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid #ffb3c7;
+    }
+
+    /* PACKING LIST */
+    .packing-section {
+      background: var(--card-bg);
+      border: 2.5px solid var(--card-border);
+      border-radius: var(--radius-large);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-cute);
+    }
+
+    .packing-header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .packing-header h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 20px;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .packing-header p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .add-packing-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .cute-input {
+      flex: 1;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .cute-input:focus {
+      border-color: var(--primary-pink);
+    }
+
+    .cute-add-btn {
+      background: #ff4071;
+      color: #ffffff;
+      border: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .cute-add-btn:active {
+      transform: scale(0.96);
+    }
+
+    .packing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 8px;
+    }
+
+    .packing-item {
+      background: #ffffff;
+      border: 1.5px solid var(--card-border);
+      border-radius: var(--radius-medium);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .packing-item.checked {
+      background: #fff0f5;
+      border-color: #f7c9d6;
+    }
+
+    .packing-item.checked .packing-text {
+      text-decoration: line-through;
+      color: var(--text-soft);
+    }
+
+    .packing-label-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .packing-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .delete-item-btn {
+      background: none;
+      border: none;
+      color: #ff9ebb;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .delete-item-btn:hover {
+      color: #ff3366;
+    }
+
+    /* NOTES TAB */
+    .notes-section {
+      background: var(--card-bg);
+      border: 2.5px solid var(--card-border);
+      border-radius: var(--radius-large);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-cute);
+    }
+
+    .notes-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .notes-header h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 20px;
+      color: var(--primary-dark);
+    }
+
+    .cute-textarea {
+      width: 100%;
+      min-height: 130px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 12px 14px;
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius-medium);
+      background: #ffffff;
+      color: var(--text-main);
+      outline: none;
+      resize: vertical;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .cute-textarea:focus {
+      border-color: var(--primary-pink);
+    }
+
+    .save-note-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .saved-status {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--primary-pink);
+    }
+
+    /* FOOTER */
+    .footer-card {
+      margin-top: 20px;
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius-large);
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: var(--shadow-cute);
+    }
+
+    .footer-author {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-author strong {
+      color: var(--primary-dark);
+      font-family: 'Fredoka', sans-serif;
       font-size: 13.5px;
     }
 
-    tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    tbody tr.done {
-      background: #F3F7F5;
-    }
-
-    tbody tr.done .activity,
-    tbody tr.done .desc {
-      opacity: .55;
-      text-decoration: line-through;
-      text-decoration-color: var(--done);
-    }
-
-    tbody tr.done .time {
-      opacity: .55;
-    }
-
-    /* checkbox — big touch target for iOS */
-    .check-cell {
-      text-align: center;
-    }
-
-    .checkbox {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 26px;
-      height: 26px;
-      border: 2px solid var(--ink);
-      border-radius: 6px;
-      background: #fff;
-      display: inline-block;
-      position: relative;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .checkbox:checked {
-      background: var(--done);
-      border-color: var(--done);
-    }
-
-    .checkbox:checked::after {
-      content: '';
-      position: absolute;
-      left: 8px;
-      top: 3px;
-      width: 6px;
-      height: 12px;
-      border: solid white;
-      border-width: 0 3px 3px 0;
-      transform: rotate(40deg);
-    }
-
-    .time {
-      font-weight: 600;
-      color: var(--accent);
-      font-size: 13px;
-      white-space: nowrap;
-    }
-
-    .time .dur {
-      display: block;
-      font-size: 9.5px;
-      color: var(--muted);
-      font-weight: 400;
-      margin-top: 2px;
-    }
-
-    .activity {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 600;
-      font-size: 14px;
-      color: var(--ink);
-    }
-
-    .activity .tag {
-      display: inline-block;
-      margin-top: 5px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9px;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      padding: 2px 7px;
-      border: 1px solid var(--accent2);
-      color: var(--accent2);
-      border-radius: 2px;
-    }
-
-    .desc {
-      color: #3A342C;
-      font-size: 12.5px;
-      line-height: 1.5;
-    }
-
-    .footer {
-      padding: 16px 24px 24px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 10px;
-      color: var(--muted);
-      letter-spacing: .03em;
-    }
-
     .reset-btn {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      background: none;
-      border: 1px solid var(--muted);
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 4px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1.5px solid #ffccd8;
+      color: var(--text-muted);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .reset-btn:hover {
+      background: #ffe4ec;
+      color: #ff3366;
+      border-color: #ff3366;
+    }
+
+    /* FLOATING LOVE BUTTON */
+    .floating-love-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ff2d60;
+      border: 2.5px solid #ffffff;
+      color: #ffffff;
+      border-radius: var(--radius-pill);
+      padding: 9px 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(255, 45, 96, 0.35);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 999;
+      transition: transform 0.15s ease;
+      user-select: none;
+    }
+
+    .floating-love-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .floating-love-btn:active {
+      transform: scale(0.95);
+    }
+
+    .love-count-badge {
+      background: #ffffff;
+      color: #ff2d60;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(40, 20, 30, 0.4);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 10000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .cute-modal {
+      background: #ffffff;
+      border: 3px solid var(--card-border);
+      border-radius: 26px;
+      padding: 28px 22px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 12px 36px rgba(255, 51, 102, 0.25);
+    }
+
+    .modal-icon {
+      font-size: 48px;
+      margin-bottom: 8px;
+    }
+
+    .modal-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .modal-body {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 20px;
+    }
+
+    .modal-close-btn {
+      background: #ff3366;
+      color: #ffffff;
+      border: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 24px;
+      border-radius: var(--radius-pill);
       cursor: pointer;
     }
 
-    .reset-btn:active {
-      background: #EAE4D6;
-    }
-
-    @media (max-width:600px) {
-      tbody td {
-        padding: 12px 10px;
-        font-size: 13px;
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 640px) {
+      body {
+        padding: 12px 8px 80px;
       }
 
-      .activity {
-        font-size: 13.5px;
+      .hero-card {
+        padding: 18px 14px 14px;
       }
 
-      .tab {
+      .hero-title {
+        font-size: 24px;
+      }
+
+      .activity-card {
+        padding: 12px 12px;
+        gap: 10px;
+      }
+
+      .custom-check-box {
+        width: 26px;
+        height: 26px;
+      }
+
+      .act-title {
+        font-size: 14px;
+      }
+
+      .act-desc {
         font-size: 12px;
-        padding: 10px 6px;
+      }
+
+      .tabs-nav {
+        gap: 4px;
+      }
+
+      .nav-tab-btn {
+        min-width: 82px;
+        padding: 8px 4px;
+        font-size: 11.5px;
+      }
+
+      .floating-love-btn {
+        bottom: 14px;
+        right: 14px;
+        padding: 7px 12px;
+        font-size: 12px;
       }
     }
   </style>
@@ -330,207 +945,781 @@
 
 <body>
 
-  <div class="sheet">
-    <div class="header">
-      <div class="eyebrow">Rundown Liburan — 3 Hari</div>
-      <h1>Liburan Malang 3D2M</h1>
-      <div class="loc">15–17 Agustus 2026 · Malang</div>
+  <!-- Fullscreen Particle FX Canvas -->
+  <canvas id="fxCanvas"></canvas>
+
+  <div class="main-container">
+
+    <!-- TOP CONTROLS BAR -->
+    <div class="top-bar">
+      <button class="chip-btn" id="soundToggleBtn">
+        <span id="soundIcon">🔊</span> <span id="soundText">Suara Aktif</span>
+      </button>
+      <button class="chip-btn" id="sparkleBtn">
+        <span>✨</span> <span>Hujan Hati</span>
+      </button>
     </div>
 
-    <div class="progress-wrap">
-      <div class="progress-label">
-        <span id="progressText">0 / 0 kegiatan selesai</span>
-        <span id="progressPct">0%</span>
+    <!-- HERO HEADER -->
+    <div class="hero-card">
+      <div class="hero-badge">🌸 RUNDOWN LIBURAN BARENG ALI & INTAN 🌸</div>
+      <h1 class="hero-title">Liburan Malang 3D2M 🍓✨</h1>
+
+      <div class="hero-subtitle">
+        <div class="hero-chip">📅 15–17 Agustus 2026</div>
+        <div class="hero-chip">📍 Malang, Jawa Timur</div>
+        <div class="hero-chip">⛅ Sejuk & Romantis</div>
       </div>
-      <div class="progress-bar">
-        <div class="progress-fill" id="progressFill"></div>
+
+      <!-- COUNTDOWN TIMER -->
+      <div class="countdown-box">
+        <div class="countdown-title">
+          <span>⏳</span> <span id="countdownStatus">Hitung Mundur Menuju Liburan:</span>
+        </div>
+        <div class="timer-grid">
+          <div class="timer-unit">
+            <span class="timer-num" id="cdDays">00</span>
+            <span class="timer-lbl">Hari</span>
+          </div>
+          <div class="timer-unit">
+            <span class="timer-num" id="cdHours">00</span>
+            <span class="timer-lbl">Jam</span>
+          </div>
+          <div class="timer-unit">
+            <span class="timer-num" id="cdMins">00</span>
+            <span class="timer-lbl">Menit</span>
+          </div>
+          <div class="timer-unit">
+            <span class="timer-num" id="cdSecs">00</span>
+            <span class="timer-lbl">Detik</span>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="tabs" id="tabs">
-      <div class="tab active" data-day="1">Hari 1<span class="d">15 Agu</span></div>
-      <div class="tab" data-day="2">Hari 2<span class="d">16 Agu</span></div>
-      <div class="tab" data-day="3">Hari 3<span class="d">17 Agu</span></div>
+    <!-- MASCOT PROGRESS BAR -->
+    <div class="progress-section">
+      <div class="progress-header">
+        <div class="progress-title-text">
+          <span>🎀</span>
+          <span id="progressText">0 / 0 Misi Liburan Selesai</span>
+        </div>
+        <div class="progress-percent-badge" id="progressPct">0%</div>
+      </div>
+
+      <div class="progress-track-wrapper">
+        <div class="mascot-runner" id="mascotRunner" style="left: 0%;">🛵💨</div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+      </div>
     </div>
 
-    <!-- HARI 1 -->
-    <div class="day-panel active" data-day="1">
-      <table>
-        <thead>
-          <tr>
-            <th></th>
-            <th>Waktu</th>
-            <th>Kegiatan</th>
-            <th>Keterangan</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr data-id="d1-1">
-            <td class="check-cell"><input type="checkbox" class="checkbox"></td>
-            <td class="time">17.10<span class="dur">30-40 mnt</span></td>
-            <td class="activity">Menuju Stasiun Wonokromo<span class="tag">Persiapan</span></td>
-            <td class="desc">Perjalanan Menuju Stasiun dan semoga ga macet.😁</td>
-          </tr>
-          <tr data-id="d1-2">
-            <td class="check-cell"><input type="checkbox" class="checkbox"></td>
-            <td class="time">21.21<span class="dur">30 mnt</span></td>
-            <td class="activity">Sampai di stasiun Malang Kota<span class="tag">Perjalanan</span></td>
-            <td class="desc">Bertemu dengan penyewaan Motor didepan stasiun dan Menuju ke warung Bahagia.</td>
-          </tr>
-          <tr data-id="d1-3">
-            <td class="check-cell"><input type="checkbox" class="checkbox"></td>
-            <td class="time">21.51<span class="dur">10 mnt</span></td>
-            <td class="activity">Menuju Bobopod Untuk CheckIn<span class="tag">Rest</span></td>
-            <td class="desc">Istirahat di Bobopod</td>
-          </tr>
-          <tr data-id="d1-4">
-            <td class="check-cell"><input type="checkbox" class="checkbox"></td>
-            <td class="time">22.00<span class="dur">15 mnt</span></td>
-            <td class="activity">Bersih-Bersih<br><span class="tag">Rest</span></td>
-            <td class="desc">Wajib mandi sebelum tidur. Biar Harum😘😘😘</td>
-          </tr>
-        </tbody>
-      </table>
+    <!-- TABS NAVIGATION -->
+    <div class="tabs-nav" id="tabsNav">
+      <button class="nav-tab-btn active" data-day="1">
+        <span>🚂 Hari 1</span>
+        <span class="tab-sub">15 Agu · Berangkat</span>
+      </button>
+      <button class="nav-tab-btn" data-day="2">
+        <span>🏖️ Hari 2</span>
+        <span class="tab-sub">16 Agu · Eksplor</span>
+      </button>
+      <button class="nav-tab-btn" data-day="3">
+        <span>🏠 Hari 3</span>
+        <span class="tab-sub">17 Agu · Pulang</span>
+      </button>
+      <button class="nav-tab-btn" data-day="packing">
+        <span>🎒 Packing</span>
+        <span class="tab-sub">Barang Bawaan</span>
+      </button>
+      <button class="nav-tab-btn" data-day="notes">
+        <span>💌 Catatan</span>
+        <span class="tab-sub">Pesan Cinta</span>
+      </button>
     </div>
 
-    <!-- HARI 2 -->
-    <div class="day-panel" data-day="2">
-      <table>
-        <thead>
-          <tr>
-            <th></th>
-            <th>Waktu</th>
-            <th>Kegiatan</th>
-            <th>Keterangan</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr data-id="d2-1">
-            <td class="check-cell"><input type="checkbox" class="checkbox"></td>
-            <td class="time">06.00<span class="dur">25 mnt</span></td>
-            <td class="activity">Joging Sekitar Alun-Alun Malang<br><span class="tag">Olahraga</span></td>
-            <td class="desc">Rute Alun-Alun Malang => kayutangan => Alun-Alun Tugu => Pasar Klojen</td>
-          </tr>
-          <tr data-id="d2-2">
-            <td class="check-cell"><input type="checkbox" class="checkbox"></td>
-            <td class="time">06.30<span class="dur">60 mnt</span></td>
-            <td class="activity">Ambil Pesanan Jajan dan Membeli sarapan Buat Ali aja<br><span class="tag">Makan</span>
-            </td>
-            <td class="desc">Sarapan di warung mekar jaya dekat pasar Klojen.</td>
-          </tr>
-          <tr data-id="d2-3">
-            <td class="check-cell"><input type="checkbox" class="checkbox"></td>
-            <td class="time">07.30<span class="dur">30 mnt</span></td>
-            <td class="activity">Kembali Ke Bobopod<br><span class="tag">Perjalanan</span></td>
-            <td class="desc">Bersih-Bersih dan ganti Baju.</td>
-          </tr>
-          <tr data-id="d2-4">
-            <td class="check-cell"><input type="checkbox" class="checkbox"></td>
-            <td class="time">08.00<span class="dur">15 mnt</span></td>
-            <td class="activity">Menuju Salon Edelweist<br><span class="tag">Perawatan</span></td>
-            <td class="desc">Perawatan Creambath di Salon.</td>
-          </tr>
-          <tr data-id="d2-5">
-            <td class="check-cell"><input type="checkbox" class="checkbox"></td>
-            <td class="time">09.00<span class="dur">20 mnt</span></td>
-            <td class="activity">Menuju Sego Sambel Cak uut<br><span class="tag">Perjalanan</span></td>
-            <td class="desc">Makan Dulu sebelum perjalanan jauh. Setelah makan bisa balik hotel dulu atau keliling di
-              malang kota juga bisa.</td>
-          </tr>
-          <tr data-id="d2-6">
-            <td class="check-cell"><input type="checkbox" class="checkbox"></td>
-            <td class="time">10.00<span class="dur">2 jam 30 mnt</span></td>
-            <td class="activity">Menuju Pantai ngudel<br><span class="tag">Perjalanan</span></td>
-            <td class="desc">Waktunya Perjalanan jauh😘</td>
-          </tr>
-          <!-- <tr data-id="d2-7">
-            <td class="check-cell"><input type="checkbox" class="checkbox"></td>
-            <td class="time">11.00<span class="dur">2 jam 15 mnt</span></td>
-            <td class="activity">Menuju Pantai ngudel<br><span class="tag">Perjalanan</span></td>
-            <td class="desc">Waktunya Perjalanan jauh😘</td>
-          </tr> -->
-          <tr data-id="d2-8">
-            <td class="check-cell"><input type="checkbox" class="checkbox"></td>
-            <td class="time">17.00<span class="dur">2 Jam 15 mnt</span></td>
-            <td class="activity">Perjalanan Pulang Ke Malang Kota<br><span class="tag">Perjalanan</span></td>
-            <td class="desc">Semoga Perjalanan lancar karna gelap banget jalan nya😊</td>
-          </tr>
-          <tr data-id="d2-9">
-            <td class="check-cell"><input type="checkbox" class="checkbox"></td>
-            <td class="time">19.30<span class="dur">30 mnt</span></td>
-            <td class="activity">Mencari makan Menuju Bakso solo kidul pasar<br><span class="tag">Jajan</span></td>
-            <td class="desc">Laper Habis dari pantai waktunya mukbang lagi😋😋😋</td>
-          </tr>
-          <tr data-id="d2-10">
-            <td class="check-cell"><input type="checkbox" class="checkbox"></td>
-            <td class="time">20.00<span class="dur">30 mnt</span></td>
-            <td class="activity">Jalan-jalan dikit di malang kota<br><span class="tag">Jajan</span></td>
-            <td class="desc">Keliling bentar di sekitar Alun-alun Malang</td>
-          </tr>
-          <tr data-id="d2-11">
-            <td class="check-cell"><input type="checkbox" class="checkbox"></td>
-            <td class="time">21.00<span class="dur">10 mnt</span></td>
-            <td class="activity">Kembali ke Bobopod dan Menunggu orang dari penyewaan motor ambil motor nya.<br><span
-                class="tag">rest</span></td>
-            <td class="desc">mandi terus istirahat</td>
-          </tr>
-        </tbody>
-      </table>
+    <!-- TAB 1: HARI 1 -->
+    <div class="tab-panel active" data-day="1">
+      <div class="activities-list">
+
+        <!-- Activity d1-1 -->
+        <div class="activity-card" data-id="d1-1">
+          <div class="checkbox-container">
+            <input type="checkbox" class="custom-check-input checkbox" id="check-d1-1">
+            <label for="check-d1-1" class="custom-check-box"></label>
+          </div>
+          <div class="act-content">
+            <div class="act-meta-row">
+              <span class="time-chip">⏰ 17.10</span>
+              <span class="duration-chip">⏱️ 30-40 mnt</span>
+              <span class="category-tag tag-persiapan">✨ Persiapan</span>
+              <span class="done-badge">Selesai! 💖</span>
+            </div>
+            <h3 class="act-title">Menuju Stasiun Wonokromo 🚂</h3>
+            <p class="act-desc">Perjalanan Menuju Stasiun dan semoga ga macet.😁</p>
+            <div class="act-actions">
+              <a href="https://maps.google.com/?q=Stasiun+Wonokromo+Surabaya" target="_blank" rel="noopener" class="maps-link-btn">
+                📍 Peta Wonokromo
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity d1-2 -->
+        <div class="activity-card" data-id="d1-2">
+          <div class="checkbox-container">
+            <input type="checkbox" class="custom-check-input checkbox" id="check-d1-2">
+            <label for="check-d1-2" class="custom-check-box"></label>
+          </div>
+          <div class="act-content">
+            <div class="act-meta-row">
+              <span class="time-chip">⏰ 21.21</span>
+              <span class="duration-chip">⏱️ 30 mnt</span>
+              <span class="category-tag tag-perjalanan">🛵 Perjalanan</span>
+              <span class="done-badge">Selesai! 💖</span>
+            </div>
+            <h3 class="act-title">Sampai di Stasiun Malang Kota 🚉</h3>
+            <p class="act-desc">Bertemu dengan penyewaan Motor didepan stasiun dan Menuju ke warung Bahagia.</p>
+            <div class="act-actions">
+              <a href="https://maps.google.com/?q=Stasiun+Malang+Kotabaru" target="_blank" rel="noopener" class="maps-link-btn">
+                📍 Stasiun Malang
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity d1-3 -->
+        <div class="activity-card" data-id="d1-3">
+          <div class="checkbox-container">
+            <input type="checkbox" class="custom-check-input checkbox" id="check-d1-3">
+            <label for="check-d1-3" class="custom-check-box"></label>
+          </div>
+          <div class="act-content">
+            <div class="act-meta-row">
+              <span class="time-chip">⏰ 21.51</span>
+              <span class="duration-chip">⏱️ 10 mnt</span>
+              <span class="category-tag tag-rest">🏨 Rest</span>
+              <span class="done-badge">Selesai! 💖</span>
+            </div>
+            <h3 class="act-title">Menuju Bobopod Untuk Check-In 🛏️</h3>
+            <p class="act-desc">Istirahat dan rebahan di Bobopod yang nyaman & estetik.</p>
+            <div class="act-actions">
+              <a href="https://maps.google.com/?q=Bobopod+Malang" target="_blank" rel="noopener" class="maps-link-btn">
+                📍 Bobopod Malang
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity d1-4 -->
+        <div class="activity-card" data-id="d1-4">
+          <div class="checkbox-container">
+            <input type="checkbox" class="custom-check-input checkbox" id="check-d1-4">
+            <label for="check-d1-4" class="custom-check-box"></label>
+          </div>
+          <div class="act-content">
+            <div class="act-meta-row">
+              <span class="time-chip">⏰ 22.00</span>
+              <span class="duration-chip">⏱️ 15 mnt</span>
+              <span class="category-tag tag-rest">🛁 Rest</span>
+              <span class="done-badge">Selesai! 💖</span>
+            </div>
+            <h3 class="act-title">Bersih-Bersih & Istirahat Malam 🌙</h3>
+            <p class="act-desc">Wajib mandi sebelum tidur. Biar Harum & wangi😘😘😘</p>
+          </div>
+        </div>
+
+      </div>
     </div>
 
-    <!-- HARI 3 -->
-    <div class="day-panel" data-day="3">
-      <table>
-        <thead>
-          <tr>
-            <th></th>
-            <th>Waktu</th>
-            <th>Kegiatan</th>
-            <th>Keterangan</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr data-id="d3-1">
-            <td class="check-cell"><input type="checkbox" class="checkbox"></td>
-            <td class="time">08.00<span class="dur">15 mnt</span></td>
-            <td class="activity">bermalas malasan di bobopod<br><span class="tag">Persiapan</span></td>
-            <td class="desc">menunggu waktu untuk perjalanan ke stasiun</td>
-          </tr>
-          <tr data-id="d3-2">
-            <td class="check-cell"><input type="checkbox" class="checkbox"></td>
-            <td class="time">11.00<span class="dur">15 mnt</span></td>
-            <td class="activity">Perjalanan Ke stasiun Malang Kota<br><span class="tag">Perjalanan</span></td>
-            <td class="desc">Liburan selesai😢😢</td>
-          </tr>
-          <tr data-id="d3-3">
-            <td class="check-cell"><input type="checkbox" class="checkbox"></td>
-            <td class="time">14.00<span class="dur">15 mnt</span></td>
-            <td class="activity">Sampek Disurabaya<br><span class="tag">Istirahat</span></td>
-            <td class="desc">Otw ke menganti</td>
-          </tr>
-        </tbody>
-      </table>
+    <!-- TAB 2: HARI 2 -->
+    <div class="tab-panel" data-day="2">
+      <div class="activities-list">
+
+        <!-- Activity d2-1 -->
+        <div class="activity-card" data-id="d2-1">
+          <div class="checkbox-container">
+            <input type="checkbox" class="custom-check-input checkbox" id="check-d2-1">
+            <label for="check-d2-1" class="custom-check-box"></label>
+          </div>
+          <div class="act-content">
+            <div class="act-meta-row">
+              <span class="time-chip">⏰ 06.00</span>
+              <span class="duration-chip">⏱️ 25 mnt</span>
+              <span class="category-tag tag-olahraga">🏃‍♀️ Olahraga</span>
+              <span class="done-badge">Selesai! 💖</span>
+            </div>
+            <h3 class="act-title">Joging Sekitar Alun-Alun Malang 🌿</h3>
+            <p class="act-desc">Rute: Alun-Alun Malang ➔ Kayutangan ➔ Alun-Alun Tugu ➔ Pasar Klojen.</p>
+            <div class="act-actions">
+              <a href="https://maps.google.com/?q=Alun-alun+Malang" target="_blank" rel="noopener" class="maps-link-btn">
+                📍 Alun-Alun Malang
+              </a>
+              <a href="https://maps.google.com/?q=Kayutangan+Heritage+Malang" target="_blank" rel="noopener" class="maps-link-btn">
+                📍 Kayutangan
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity d2-2 -->
+        <div class="activity-card" data-id="d2-2">
+          <div class="checkbox-container">
+            <input type="checkbox" class="custom-check-input checkbox" id="check-d2-2">
+            <label for="check-d2-2" class="custom-check-box"></label>
+          </div>
+          <div class="act-content">
+            <div class="act-meta-row">
+              <span class="time-chip">⏰ 06.30</span>
+              <span class="duration-chip">⏱️ 60 mnt</span>
+              <span class="category-tag tag-makan">🍳 Makan</span>
+              <span class="done-badge">Selesai! 💖</span>
+            </div>
+            <h3 class="act-title">Ambil Pesanan Jajan & Beli Sarapan Buat Ali 🥪</h3>
+            <p class="act-desc">Sarapan di warung Mekar Jaya dekat pasar Klojen yang super lezat!</p>
+            <div class="act-actions">
+              <a href="https://maps.google.com/?q=Pasar+Klojen+Malang" target="_blank" rel="noopener" class="maps-link-btn">
+                📍 Pasar Klojen
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity d2-3 -->
+        <div class="activity-card" data-id="d2-3">
+          <div class="checkbox-container">
+            <input type="checkbox" class="custom-check-input checkbox" id="check-d2-3">
+            <label for="check-d2-3" class="custom-check-box"></label>
+          </div>
+          <div class="act-content">
+            <div class="act-meta-row">
+              <span class="time-chip">⏰ 07.30</span>
+              <span class="duration-chip">⏱️ 30 mnt</span>
+              <span class="category-tag tag-perjalanan">🛵 Perjalanan</span>
+              <span class="done-badge">Selesai! 💖</span>
+            </div>
+            <h3 class="act-title">Kembali Ke Bobopod 🏨</h3>
+            <p class="act-desc">Bersih-bersih, skincarean, dan ganti baju cantik/ganteng OOTD liburan.</p>
+          </div>
+        </div>
+
+        <!-- Activity d2-4 -->
+        <div class="activity-card" data-id="d2-4">
+          <div class="checkbox-container">
+            <input type="checkbox" class="custom-check-input checkbox" id="check-d2-4">
+            <label for="check-d2-4" class="custom-check-box"></label>
+          </div>
+          <div class="act-content">
+            <div class="act-meta-row">
+              <span class="time-chip">⏰ 08.00</span>
+              <span class="duration-chip">⏱️ 15 mnt</span>
+              <span class="category-tag tag-perawatan">💆‍♀️ Perawatan</span>
+              <span class="done-badge">Selesai! 💖</span>
+            </div>
+            <h3 class="act-title">Menuju Salon Edelweist 💇‍♀️</h3>
+            <p class="act-desc">Perawatan Creambath relaksasi di Salon biar rambut fresh & lembut.</p>
+            <div class="act-actions">
+              <a href="https://maps.google.com/?q=Salon+Edelweist+Malang" target="_blank" rel="noopener" class="maps-link-btn">
+                📍 Salon Edelweist
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity d2-5 -->
+        <div class="activity-card" data-id="d2-5">
+          <div class="checkbox-container">
+            <input type="checkbox" class="custom-check-input checkbox" id="check-d2-5">
+            <label for="check-d2-5" class="custom-check-box"></label>
+          </div>
+          <div class="act-content">
+            <div class="act-meta-row">
+              <span class="time-chip">⏰ 09.00</span>
+              <span class="duration-chip">⏱️ 20 mnt</span>
+              <span class="category-tag tag-makan">🌶️ Makan</span>
+              <span class="done-badge">Selesai! 💖</span>
+            </div>
+            <h3 class="act-title">Menuju Sego Sambel Cak Uut 🍛</h3>
+            <p class="act-desc">Makan Dulu sebelum perjalanan jauh. Setelah makan bisa balik hotel dulu atau keliling di Malang kota juga bisa.</p>
+            <div class="act-actions">
+              <a href="https://maps.google.com/?q=Sego+Sambel+Cak+Uut+Malang" target="_blank" rel="noopener" class="maps-link-btn">
+                📍 Cak Uut Malang
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity d2-6 -->
+        <div class="activity-card" data-id="d2-6">
+          <div class="checkbox-container">
+            <input type="checkbox" class="custom-check-input checkbox" id="check-d2-6">
+            <label for="check-d2-6" class="custom-check-box"></label>
+          </div>
+          <div class="act-content">
+            <div class="act-meta-row">
+              <span class="time-chip">⏰ 10.00</span>
+              <span class="duration-chip">⏱️ 2 jam 30 mnt</span>
+              <span class="category-tag tag-perjalanan">🌊 Perjalanan</span>
+              <span class="done-badge">Selesai! 💖</span>
+            </div>
+            <h3 class="act-title">Menuju Pantai Ngudel 🏖️✨</h3>
+            <p class="act-desc">Waktunya Perjalanan jauh ke pantai cantik nan estetik! Siap foto-foto bareng😘</p>
+            <div class="act-actions">
+              <a href="https://maps.google.com/?q=Pantai+Ngudel+Malang" target="_blank" rel="noopener" class="maps-link-btn">
+                📍 Pantai Ngudel
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity d2-8 -->
+        <div class="activity-card" data-id="d2-8">
+          <div class="checkbox-container">
+            <input type="checkbox" class="custom-check-input checkbox" id="check-d2-8">
+            <label for="check-d2-8" class="custom-check-box"></label>
+          </div>
+          <div class="act-content">
+            <div class="act-meta-row">
+              <span class="time-chip">⏰ 17.00</span>
+              <span class="duration-chip">⏱️ 2 jam 15 mnt</span>
+              <span class="category-tag tag-perjalanan">🛵 Perjalanan</span>
+              <span class="done-badge">Selesai! 💖</span>
+            </div>
+            <h3 class="act-title">Perjalanan Pulang Ke Malang Kota 🌆</h3>
+            <p class="act-desc">Semoga Perjalanan lancar dan aman karna gelap banget jalannya, hati-hati yaa sayang😊</p>
+          </div>
+        </div>
+
+        <!-- Activity d2-9 -->
+        <div class="activity-card" data-id="d2-9">
+          <div class="checkbox-container">
+            <input type="checkbox" class="custom-check-input checkbox" id="check-d2-9">
+            <label for="check-d2-9" class="custom-check-box"></label>
+          </div>
+          <div class="act-content">
+            <div class="act-meta-row">
+              <span class="time-chip">⏰ 19.30</span>
+              <span class="duration-chip">⏱️ 30 mnt</span>
+              <span class="category-tag tag-jajan">🍜 Jajan</span>
+              <span class="done-badge">Selesai! 💖</span>
+            </div>
+            <h3 class="act-title">Mencari Makan di Bakso Solo Kidul Pasar 🍲</h3>
+            <p class="act-desc">Laper habis dari pantai waktunya mukbang bakso anget nikmat lagi😋😋😋</p>
+            <div class="act-actions">
+              <a href="https://maps.google.com/?q=Bakso+Solo+Kidul+Pasar+Malang" target="_blank" rel="noopener" class="maps-link-btn">
+                📍 Bakso Kidul Pasar
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity d2-10 -->
+        <div class="activity-card" data-id="d2-10">
+          <div class="checkbox-container">
+            <input type="checkbox" class="custom-check-input checkbox" id="check-d2-10">
+            <label for="check-d2-10" class="custom-check-box"></label>
+          </div>
+          <div class="act-content">
+            <div class="act-meta-row">
+              <span class="time-chip">⏰ 20.00</span>
+              <span class="duration-chip">⏱️ 30 mnt</span>
+              <span class="category-tag tag-jajan">🍧 Jajan</span>
+              <span class="done-badge">Selesai! 💖</span>
+            </div>
+            <h3 class="act-title">Jalan-Jalan Santai di Malang Kota 🌃</h3>
+            <p class="act-desc">Keliling bentar di sekitar Alun-Alun Malang sambil menikmati angin malam yang sejuk.</p>
+          </div>
+        </div>
+
+        <!-- Activity d2-11 -->
+        <div class="activity-card" data-id="d2-11">
+          <div class="checkbox-container">
+            <input type="checkbox" class="custom-check-input checkbox" id="check-d2-11">
+            <label for="check-d2-11" class="custom-check-box"></label>
+          </div>
+          <div class="act-content">
+            <div class="act-meta-row">
+              <span class="time-chip">⏰ 21.00</span>
+              <span class="duration-chip">⏱️ 10 mnt</span>
+              <span class="category-tag tag-rest">🏨 Rest</span>
+              <span class="done-badge">Selesai! 💖</span>
+            </div>
+            <h3 class="act-title">Kembali ke Bobopod & Pengembalian Motor 🛵</h3>
+            <p class="act-desc">Menunggu orang dari penyewaan motor ambil motornya, mandi air hangat terus bobo nyenyak.</p>
+          </div>
+        </div>
+
+      </div>
     </div>
 
-    <div class="footer">
-      <span>Disusun oleh: <strong>Bubub❤️</strong></span>
-      <button class="reset-btn" id="resetBtn">Reset semua checklist</button>
+    <!-- TAB 3: HARI 3 -->
+    <div class="tab-panel" data-day="3">
+      <div class="activities-list">
+
+        <!-- Activity d3-1 -->
+        <div class="activity-card" data-id="d3-1">
+          <div class="checkbox-container">
+            <input type="checkbox" class="custom-check-input checkbox" id="check-d3-1">
+            <label for="check-d3-1" class="custom-check-box"></label>
+          </div>
+          <div class="act-content">
+            <div class="act-meta-row">
+              <span class="time-chip">⏰ 08.00</span>
+              <span class="duration-chip">⏱️ 15 mnt</span>
+              <span class="category-tag tag-persiapan">✨ Persiapan</span>
+              <span class="done-badge">Selesai! 💖</span>
+            </div>
+            <h3 class="act-title">Bermalas-malasan Manja di Bobopod 🧸</h3>
+            <p class="act-desc">Rebahan santai, packing barang bawaan, dan menunggu waktu untuk perjalanan ke stasiun.</p>
+          </div>
+        </div>
+
+        <!-- Activity d3-2 -->
+        <div class="activity-card" data-id="d3-2">
+          <div class="checkbox-container">
+            <input type="checkbox" class="custom-check-input checkbox" id="check-d3-2">
+            <label for="check-d3-2" class="custom-check-box"></label>
+          </div>
+          <div class="act-content">
+            <div class="act-meta-row">
+              <span class="time-chip">⏰ 11.00</span>
+              <span class="duration-chip">⏱️ 15 mnt</span>
+              <span class="category-tag tag-perjalanan">🚂 Perjalanan</span>
+              <span class="done-badge">Selesai! 💖</span>
+            </div>
+            <h3 class="act-title">Perjalanan Ke Stasiun Malang Kota 🚉</h3>
+            <p class="act-desc">Liburan selesai tapi kenangannya bakal abadi di hati😢💖</p>
+          </div>
+        </div>
+
+        <!-- Activity d3-3 -->
+        <div class="activity-card" data-id="d3-3">
+          <div class="checkbox-container">
+            <input type="checkbox" class="custom-check-input checkbox" id="check-d3-3">
+            <label for="check-d3-3" class="custom-check-box"></label>
+          </div>
+          <div class="act-content">
+            <div class="act-meta-row">
+              <span class="time-chip">⏰ 14.00</span>
+              <span class="duration-chip">⏱️ 15 mnt</span>
+              <span class="category-tag tag-istirahat">🏡 Istirahat</span>
+              <span class="done-badge">Selesai! 💖</span>
+            </div>
+            <h3 class="act-title">Sampai di Surabaya & Otw Menganti 🏠</h3>
+            <p class="act-desc">Alhamdulillah selamat sampai di rumah. Istirahat yang cukup!</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 4: PACKING LIST -->
+    <div class="tab-panel" data-day="packing">
+      <div class="packing-section">
+        <div class="packing-header">
+          <h3>🎒 Checklist Barang Bawaan Lucu</h3>
+          <p>Jangan sampai ada yang ketinggalan yaa sayang! ✨</p>
+        </div>
+
+        <form class="add-packing-form" id="addPackingForm">
+          <input type="text" class="cute-input" id="packingInput" placeholder="Tambah barang bawaan baru..." required>
+          <button type="submit" class="cute-add-btn">➕ Tambah</button>
+        </form>
+
+        <div class="packing-grid" id="packingListGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: CATATAN CINTA -->
+    <div class="tab-panel" data-day="notes">
+      <div class="notes-section">
+        <div class="notes-header">
+          <h3>💌 Catatan Cinta & Pesan Manis</h3>
+          <p>Tulis pesan atau memo romantis selama liburan di sini 🍓</p>
+        </div>
+
+        <textarea class="cute-textarea" id="loveNotesArea" placeholder="Tulis catatan manis untuk Bubub / Ali di sini... Misal: 'Jangan lupa foto aesthetic di pantai ya!'"></textarea>
+
+        <div class="save-note-bar">
+          <span class="saved-status" id="savedStatus">✨ Tersimpan otomatis</span>
+          <button class="cute-add-btn" id="saveNoteBtn">💾 Simpan Catatan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer-card">
+      <div class="footer-author">
+        <span>Disusun dengan penuh cinta oleh:</span>
+        <strong>Bubub ❤️ FOR INTAN</strong>
+      </div>
+      <button class="reset-btn" id="resetBtn">🔄 Reset Checklist</button>
+    </div>
+
+  </div>
+
+  <!-- FLOATING LOVE BUTTON -->
+  <button class="floating-love-btn" id="floatingLoveBtn">
+    <span>💖</span>
+    <span>Kirim Cinta</span>
+    <span class="love-count-badge" id="loveCounter">0</span>
+  </button>
+
+  <!-- CELEBRATION MODAL -->
+  <div class="modal-backdrop" id="celebrateModal">
+    <div class="cute-modal">
+      <div class="modal-icon">🎉🥳💖</div>
+      <h2 class="modal-title">YAY! SEMUA MISI SELESAI!</h2>
+      <p class="modal-body">
+        Selamat Bubub! Semua rundown liburan Malang telah terlaksana dengan sempurna. Semoga liburannya penuh tawa, kebahagiaan, dan makin sayang! 🌸✨
+      </p>
+      <button class="modal-close-btn" id="modalCloseBtn">Peluk Bubub! 🥰</button>
     </div>
   </div>
 
   <script>
     (function () {
+      // Storage Keys
       var STORAGE_KEY = 'rundown_checklist_15_17agu2026';
-      var checkboxes = document.querySelectorAll('.checkbox');
-      var tabs = document.querySelectorAll('.tab');
-      var panels = document.querySelectorAll('.day-panel');
+      var PACKING_KEY = 'rundown_packing_items_v2';
+      var NOTES_KEY = 'rundown_love_notes_v2';
+      var LOVE_KEY = 'rundown_love_count_v2';
+      var SOUND_KEY = 'rundown_sound_enabled_v2';
 
+      // Default Packing Items
+      var defaultPacking = [
+        { id: 'p1', text: 'KTP & Tiket Kereta 🎫', done: true },
+        { id: 'p2', text: 'Jaket Tebal Malang 🧥', done: false },
+        { id: 'p3', text: 'Skincare & Sunscreen 🧴', done: false },
+        { id: 'p4', text: 'Charger & Powerbank 🔋', done: false },
+        { id: 'p5', text: 'Baju Ganti OOTD Pantai 👗', done: false },
+        { id: 'p6', text: 'Kacamata Hitam 😎', done: false },
+        { id: 'p7', text: 'Obat Pribadi & Minyak Kayu Putih 💊', done: false },
+        { id: 'p8', text: 'Dompet & Uang Tunai 💵', done: false }
+      ];
+
+      // Audio Synthesis (Zero external audio files needed)
+      var audioCtx = null;
+      var soundEnabled = localStorage.getItem(SOUND_KEY) !== 'false';
+
+      function initAudio() {
+        if (!audioCtx) {
+          var AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) audioCtx = new AudioContext();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }
+
+      function playSound(type) {
+        if (!soundEnabled) return;
+        try {
+          initAudio();
+          if (!audioCtx) return;
+          var now = audioCtx.currentTime;
+
+          if (type === 'pop') {
+            var osc = audioCtx.createOscillator();
+            var gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.08);
+          } else if (type === 'heart') {
+            [523.25, 659.25, 783.99, 1046.50].forEach(function (freq, i) {
+              var osc = audioCtx.createOscillator();
+              var gain = audioCtx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(freq, now + (i * 0.04));
+              gain.gain.setValueAtTime(0.15, now + (i * 0.04));
+              gain.gain.exponentialRampToValueAtTime(0.001, now + (i * 0.04) + 0.2);
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start(now + (i * 0.04));
+              osc.stop(now + (i * 0.04) + 0.2);
+            });
+          } else if (type === 'fanfare') {
+            var notes = [392, 523.25, 659.25, 783.99, 1046.50];
+            notes.forEach(function (freq, idx) {
+              var osc = audioCtx.createOscillator();
+              var gain = audioCtx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now + (idx * 0.08));
+              gain.gain.setValueAtTime(0.2, now + (idx * 0.08));
+              gain.gain.exponentialRampToValueAtTime(0.001, now + (idx * 0.08) + 0.3);
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start(now + (idx * 0.08));
+              osc.stop(now + (idx * 0.08) + 0.3);
+            });
+          }
+        } catch (e) {}
+      }
+
+      // Lightweight On-Demand Canvas Particle System
+      var canvas = document.getElementById('fxCanvas');
+      var ctx = canvas.getContext('2d');
+      var particles = [];
+      var isAnimating = false;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function startAnimationIfNeeded() {
+        if (!isAnimating && particles.length > 0) {
+          isAnimating = true;
+          requestAnimationFrame(updateParticles);
+        }
+      }
+
+      function createBurst(x, y, count) {
+        for (var i = 0; i < count; i++) {
+          var angle = Math.random() * Math.PI * 2;
+          var speed = 2 + Math.random() * 5;
+          particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1,
+            size: 12 + Math.random() * 10,
+            emoji: Math.random() > 0.4 ? '💖' : '✨',
+            alpha: 1,
+            decay: 0.025 + Math.random() * 0.02
+          });
+        }
+        startAnimationIfNeeded();
+      }
+
+      function createFloatingHeart(startX, startY) {
+        particles.push({
+          x: startX || (window.innerWidth * 0.85),
+          y: startY || (window.innerHeight - 70),
+          vx: (Math.random() - 0.5) * 1.5,
+          vy: -(2.5 + Math.random() * 2),
+          size: 18 + Math.random() * 10,
+          emoji: '💖',
+          alpha: 1,
+          decay: 0.016
+        });
+        startAnimationIfNeeded();
+      }
+
+      function updateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (var i = particles.length - 1; i >= 0; i--) {
+          var p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0 || p.y > canvas.height + 40 || p.y < -40) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.font = Math.round(p.size) + 'px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(p.emoji, p.x, p.y);
+        }
+
+        ctx.globalAlpha = 1;
+
+        if (particles.length > 0) {
+          requestAnimationFrame(updateParticles);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          isAnimating = false; // STOP LOOP (0% CPU when idle)
+        }
+      }
+
+      // DOM Elements
+      var checkboxes = document.querySelectorAll('.checkbox');
+      var tabs = document.querySelectorAll('.nav-tab-btn');
+      var panels = document.querySelectorAll('.tab-panel');
+      var soundToggleBtn = document.getElementById('soundToggleBtn');
+      var soundIcon = document.getElementById('soundIcon');
+      var soundText = document.getElementById('soundText');
+      var sparkleBtn = document.getElementById('sparkleBtn');
+      var floatingLoveBtn = document.getElementById('floatingLoveBtn');
+      var loveCounter = document.getElementById('loveCounter');
+      var mascotRunner = document.getElementById('mascotRunner');
+      var celebrateModal = document.getElementById('celebrateModal');
+      var modalCloseBtn = document.getElementById('modalCloseBtn');
+      var loveNotesArea = document.getElementById('loveNotesArea');
+      var saveNoteBtn = document.getElementById('saveNoteBtn');
+      var savedStatus = document.getElementById('savedStatus');
+
+      function updateSoundUI() {
+        if (soundEnabled) {
+          soundIcon.textContent = '🔊';
+          soundText.textContent = 'Suara Aktif';
+        } else {
+          soundIcon.textContent = '🔇';
+          soundText.textContent = 'Suara Mati';
+        }
+      }
+      updateSoundUI();
+
+      soundToggleBtn.addEventListener('click', function () {
+        soundEnabled = !soundEnabled;
+        localStorage.setItem(SOUND_KEY, soundEnabled);
+        updateSoundUI();
+        if (soundEnabled) playSound('pop');
+      });
+
+      // COUNTDOWN
+      var targetDate = new Date('2026-08-15T17:10:00+07:00').getTime();
+
+      function updateCountdown() {
+        var now = new Date().getTime();
+        var diff = targetDate - now;
+
+        if (diff <= 0) {
+          document.getElementById('countdownStatus').textContent = '🎉 LIBURAN SEDANG BERLANGSUNG! ✨';
+          document.getElementById('cdDays').textContent = '00';
+          document.getElementById('cdHours').textContent = '00';
+          document.getElementById('cdMins').textContent = '00';
+          document.getElementById('cdSecs').textContent = '00';
+          return;
+        }
+
+        var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        var mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        var secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('cdDays').textContent = (days < 10 ? '0' : '') + days;
+        document.getElementById('cdHours').textContent = (hours < 10 ? '0' : '') + hours;
+        document.getElementById('cdMins').textContent = (mins < 10 ? '0' : '') + mins;
+        document.getElementById('cdSecs').textContent = (secs < 10 ? '0' : '') + secs;
+      }
+      setInterval(updateCountdown, 1000);
+      updateCountdown();
+
+      // State Management
       function loadState() {
         try {
           var raw = localStorage.getItem(STORAGE_KEY);
           return raw ? JSON.parse(raw) : {};
         } catch (e) { return {}; }
       }
+
       function saveState(state) {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { }
       }
@@ -538,50 +1727,223 @@
       function applyState() {
         var state = loadState();
         checkboxes.forEach(function (cb) {
-          var row = cb.closest('tr');
-          var id = row.getAttribute('data-id');
+          var card = cb.closest('.activity-card');
+          if (!card) return;
+          var id = card.getAttribute('data-id');
           var checked = !!state[id];
           cb.checked = checked;
-          row.classList.toggle('done', checked);
+          card.classList.toggle('done', checked);
         });
-        updateProgress();
+        updateProgress(false);
       }
 
-      function updateProgress() {
+      var hasTriggeredCelebration = false;
+
+      function updateProgress(withEffects) {
         var total = checkboxes.length;
         var done = 0;
         checkboxes.forEach(function (cb) { if (cb.checked) done++; });
         var pct = total ? Math.round((done / total) * 100) : 0;
-        document.getElementById('progressText').textContent = done + ' / ' + total + ' kegiatan selesai';
+
+        document.getElementById('progressText').textContent = done + ' / ' + total + ' Misi Liburan Selesai';
         document.getElementById('progressPct').textContent = pct + '%';
         document.getElementById('progressFill').style.width = pct + '%';
+
+        if (mascotRunner) {
+          mascotRunner.style.left = Math.min(Math.max(pct, 4), 96) + '%';
+          if (pct === 100) {
+            mascotRunner.textContent = '🥳🎉';
+          } else if (pct > 50) {
+            mascotRunner.textContent = '🛵💨';
+          } else {
+            mascotRunner.textContent = '🐰🎀';
+          }
+        }
+
+        if (pct === 100 && withEffects && !hasTriggeredCelebration) {
+          hasTriggeredCelebration = true;
+          playSound('fanfare');
+          createBurst(window.innerWidth / 2, window.innerHeight / 2, 40);
+          setTimeout(function () {
+            celebrateModal.classList.add('open');
+          }, 400);
+        }
       }
 
       checkboxes.forEach(function (cb) {
         cb.addEventListener('change', function () {
-          var row = cb.closest('tr');
-          var id = row.getAttribute('data-id');
-          row.classList.toggle('done', cb.checked);
+          var card = cb.closest('.activity-card');
+          var id = card.getAttribute('data-id');
+          card.classList.toggle('done', cb.checked);
           var state = loadState();
           state[id] = cb.checked;
           saveState(state);
-          updateProgress();
+
+          if (cb.checked) {
+            playSound('pop');
+            var rect = cb.getBoundingClientRect();
+            createBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 10);
+          }
+
+          updateProgress(true);
         });
       });
 
       tabs.forEach(function (tab) {
         tab.addEventListener('click', function () {
+          playSound('pop');
           var day = tab.getAttribute('data-day');
           tabs.forEach(function (t) { t.classList.toggle('active', t === tab); });
           panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-day') === day); });
         });
       });
 
-      document.getElementById('resetBtn').addEventListener('click', function () {
-        if (confirm('Reset semua checklist? Tindakan ini tidak bisa dibatalkan.')) {
-          localStorage.removeItem(STORAGE_KEY);
-          applyState();
+      sparkleBtn.addEventListener('click', function () {
+        playSound('heart');
+        for (var i = 0; i < 12; i++) {
+          setTimeout(function () {
+            createFloatingHeart(Math.random() * window.innerWidth, window.innerHeight - 40);
+          }, i * 60);
         }
+      });
+
+      var loveCount = parseInt(localStorage.getItem(LOVE_KEY) || '0', 10);
+      loveCounter.textContent = loveCount;
+
+      floatingLoveBtn.addEventListener('click', function () {
+        loveCount++;
+        localStorage.setItem(LOVE_KEY, loveCount);
+        loveCounter.textContent = loveCount;
+        playSound('heart');
+
+        var rect = floatingLoveBtn.getBoundingClientRect();
+        createBurst(rect.left + rect.width / 2, rect.top, 8);
+        createFloatingHeart(rect.left + rect.width / 2, rect.top);
+      });
+
+      modalCloseBtn.addEventListener('click', function () {
+        celebrateModal.classList.remove('open');
+        playSound('heart');
+      });
+
+      document.getElementById('resetBtn').addEventListener('click', function () {
+        if (confirm('Reset semua checklist kegiatan dan packing?')) {
+          localStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(PACKING_KEY);
+          hasTriggeredCelebration = false;
+          applyState();
+          renderPackingList();
+          playSound('pop');
+        }
+      });
+
+      // PACKING LIST
+      function loadPackingList() {
+        try {
+          var raw = localStorage.getItem(PACKING_KEY);
+          return raw ? JSON.parse(raw) : defaultPacking;
+        } catch (e) { return defaultPacking; }
+      }
+
+      function savePackingList(items) {
+        try { localStorage.setItem(PACKING_KEY, JSON.stringify(items)); } catch (e) { }
+      }
+
+      var packingItems = loadPackingList();
+      var packingListGrid = document.getElementById('packingListGrid');
+      var addPackingForm = document.getElementById('addPackingForm');
+      var packingInput = document.getElementById('packingInput');
+
+      function renderPackingList() {
+        packingListGrid.innerHTML = '';
+        packingItems.forEach(function (item, index) {
+          var div = document.createElement('div');
+          div.className = 'packing-item' + (item.done ? ' checked' : '');
+
+          var labelGroup = document.createElement('div');
+          labelGroup.className = 'packing-label-group';
+
+          var check = document.createElement('input');
+          check.type = 'checkbox';
+          check.className = 'custom-check-input';
+          check.id = 'pack-item-' + index;
+          check.checked = item.done;
+
+          var box = document.createElement('label');
+          box.className = 'custom-check-box';
+          box.htmlFor = 'pack-item-' + index;
+
+          var span = document.createElement('span');
+          span.className = 'packing-text';
+          span.textContent = item.text;
+
+          labelGroup.appendChild(check);
+          labelGroup.appendChild(box);
+          labelGroup.appendChild(span);
+
+          var delBtn = document.createElement('button');
+          delBtn.className = 'delete-item-btn';
+          delBtn.innerHTML = '✖';
+          delBtn.title = 'Hapus barang';
+
+          div.appendChild(labelGroup);
+          div.appendChild(delBtn);
+          packingListGrid.appendChild(div);
+
+          check.addEventListener('change', function () {
+            item.done = check.checked;
+            div.classList.toggle('checked', item.done);
+            savePackingList(packingItems);
+            if (item.done) {
+              playSound('pop');
+              var rect = box.getBoundingClientRect();
+              createBurst(rect.left + 15, rect.top + 15, 6);
+            }
+          });
+
+          delBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            packingItems.splice(index, 1);
+            savePackingList(packingItems);
+            renderPackingList();
+            playSound('pop');
+          });
+        });
+      }
+
+      addPackingForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var val = packingInput.value.trim();
+        if (!val) return;
+        packingItems.unshift({ id: 'p_' + Date.now(), text: val, done: false });
+        savePackingList(packingItems);
+        renderPackingList();
+        packingInput.value = '';
+        playSound('pop');
+      });
+
+      renderPackingList();
+
+      // LOVE NOTES
+      var savedNote = localStorage.getItem(NOTES_KEY) || 'Liburan seru bareng Bubub! Selalu kompak, sehat, dan bahagia selamanya 💕✨';
+      loveNotesArea.value = savedNote;
+
+      var noteSaveTimeout = null;
+      loveNotesArea.addEventListener('input', function () {
+        savedStatus.textContent = '✏️ Mengetik...';
+        clearTimeout(noteSaveTimeout);
+        noteSaveTimeout = setTimeout(function () {
+          localStorage.setItem(NOTES_KEY, loveNotesArea.value);
+          savedStatus.textContent = '✨ Tersimpan otomatis!';
+        }, 500);
+      });
+
+      saveNoteBtn.addEventListener('click', function () {
+        localStorage.setItem(NOTES_KEY, loveNotesArea.value);
+        savedStatus.textContent = '💖 Tersimpan!';
+        playSound('heart');
+        var rect = saveNoteBtn.getBoundingClientRect();
+        createBurst(rect.left + rect.width / 2, rect.top, 10);
       });
 
       applyState();
